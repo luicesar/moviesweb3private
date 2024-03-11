@@ -13,6 +13,8 @@ contract ETHMoviesWeb3 is ERC721 {
         string name;
         uint256 cost;
         bool isOwned;
+        string voteAverage;
+        string image;
     }
     
     mapping(uint256 => Movie) movies;
@@ -28,10 +30,10 @@ contract ETHMoviesWeb3 is ERC721 {
         owner = msg.sender;
     }
 
-    //Set in List a domain ""
-    function list(string memory _name, uint256 _cost) public onlyOwner {
+    //Set in List a movie ""
+    function list(string memory _name, uint256 _cost, string memory _voteAverage, string memory _image) public onlyOwner {
         maxSupply++;
-        movies[maxSupply] = Movie(_name, _cost, false);
+        movies[maxSupply] = Movie(_name, _cost, false, _voteAverage, _image);
     }
 
     function mint(uint256 _id) public payable {

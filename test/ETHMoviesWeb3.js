@@ -11,6 +11,8 @@ describe("ETHMoviesWeb3",  () => {
   let deployer, owner1;
   const NAME = 'ETH Movies Web3'
   const SYMBOL = 'ETHMW3'
+  const VOTEAVERAGE = "1.1"
+  const IMAGE = "IMAGE"
 
   beforeEach(async ()=> {
     //Setup accounts
@@ -21,7 +23,7 @@ describe("ETHMoviesWeb3",  () => {
     ethMoviesWeb3 = await ETHMoviesWeb3.deploy('ETH Movies Web3','ETHMW3')
 
     //Set List a movie
-    const transaction = await ethMoviesWeb3.connect(deployer).list("The ShaThe Shawshank Redemption", tokens(10))
+    const transaction = await ethMoviesWeb3.connect(deployer).list("The ShaThe Shawshank Redemption", tokens(10),VOTEAVERAGE, IMAGE)
     await transaction.wait()
   })
 
@@ -59,6 +61,8 @@ describe("ETHMoviesWeb3",  () => {
       expect(movie.name).to.be.equal("The ShaThe Shawshank Redemption")
       expect(movie.cost).to.be.equal(tokens(10))
       expect(movie.isOwned).to.be.equal(false)
+      expect(movie.voteAverage).to.be.equal("1.1")
+      expect(movie.image).to.be.equal("IMAGE")
     })
   })
 
