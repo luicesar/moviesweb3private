@@ -55,5 +55,4 @@ export const MovieCard = ({ movie, ethMoviesWeb3, provider, id }) => {
     </div>
   )
 }
-
-export default MovieCard;
+;

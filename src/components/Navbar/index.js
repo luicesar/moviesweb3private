@@ -1,12 +1,10 @@
-import{ Link, useNavigate } from 'react-router-dom'
-import {BiCameraMovie, BiSearchAlt2 } from 'react-icons/bi'
-import { useState } from 'react'
+import{ Link } from 'react-router-dom'
+import {BiCameraMovie } from 'react-icons/bi'
 import { ethers } from 'ethers';
 
 import './navbar.css'
 
 export const Navbar = ({ account, setAccount }) => {
-   
     const connectHandler = async (e) => {
 
         if (typeof window.ethereum !== "undefined") {
