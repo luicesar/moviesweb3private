@@ -59,4 +59,11 @@
     background-color: #f5d76b;
     color: #f8f7f2;
   }
+
+  .nav-connect-metamask{
+    display: inline-flex;
+    vertical-align: top;
+    padding: 0px 1px;
+    margin: 0 5px;
+  }
   
